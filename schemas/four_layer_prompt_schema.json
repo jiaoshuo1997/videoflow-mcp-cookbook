@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://videoflow.cc/schemas/four_layer_prompt_schema.json",
+  "title": "Four-Layer Video-to-Prompt Schema",
+  "description": "Model-agnostic intermediate representation for turning reference videos into structured prompts.",
+  "type": "object",
+  "required": ["meta", "assets", "shots", "segments"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["duration_sec", "aspect_ratio", "summary"],
+      "properties": {
+        "duration_sec": { "type": "number", "minimum": 0 },
+        "aspect_ratio": { "type": "string", "enum": ["9:16", "16:9", "1:1", "4:3", "3:4"] },
+        "summary": { "type": "string" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["characters", "scenes", "props"],
+      "properties": {
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "image_prompt"],
+            "properties": {
+              "id": { "type": "string" },
+              "image_prompt": { "type": "string" }
+            }
+          }
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "image_prompt"],
+            "properties": {
+              "id": { "type": "string" },
+              "image_prompt": { "type": "string" }
+            }
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "image_prompt"],
+            "properties": {
+              "id": { "type": "string" },
+              "image_prompt": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "start_sec", "end_sec", "shot_size", "camera_move", "action"],
+        "properties": {
+          "shot_id": { "type": "integer", "minimum": 1 },
+          "start_sec": { "type": "number", "minimum": 0 },
+          "end_sec": { "type": "number", "minimum": 0 },
+          "shot_size": { "type": "string" },
+          "camera_move": { "type": "string" },
+          "action": { "type": "string" },
+          "dialogue": { "type": "string" }
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["segment_id", "target_duration_sec", "prompt"],
+        "properties": {
+          "segment_id": { "type": "integer", "minimum": 1 },
+          "target_duration_sec": { "type": "number", "minimum": 1 },
+          "prompt": { "type": "string" }
+        }
+      }
+    }
+  }
+}
